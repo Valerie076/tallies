@@ -1,9 +1,6 @@
-from re import Match
-
-
+import re
 from enum import Enum
 from datetime import datetime
-import re
 from typing import override
 
 class Priority(Enum):
@@ -42,23 +39,23 @@ class Todo:
 
         with open(file, "r") as f:
             for line in f.readlines():
-                parse: Task | None = self._parse_line(line)
+                parse: Task | None = self.__parse_line(line)
                 if parse:
                     self.add_task(parse)
     
-    def _save(self) -> None:
+    def __save(self) -> None:
         with open(self.file, "w") as f:
             for task in self.tasks:
                 _ = f.write(str(task) + "\n")
 
-    def _parse_line(self, line: str) -> Task | None:
+    def __parse_line(self, line: str) -> Task | None:
         task: Task = Task("")
 
         parts: list[str] = line.split()
         
         # Is the task completed
         if parts[0] == "x":
-            task.completed = True
+            task.complete_task()
             _ = parts.pop(0)
         
         # Is the task prioritized
@@ -68,8 +65,8 @@ class Todo:
             _ = parts.pop(0)
 
         # If it has 1 date, assume creation date, if it has 2 dates, it is both 
-        date1_match: Match[str] | None = re.match(r"\d{4}-\d{2}-\d{2}", parts[0])
-        date2_match: Match[str] | None = re.match(r"\d{4}-\d{2}-\d{2}", parts[1])
+        date1_match: re.Match[str] | None = re.match(r"\d{4}-\d{2}-\d{2}", parts[0])
+        date2_match: re.Match[str] | None = re.match(r"\d{4}-\d{2}-\d{2}", parts[1])
 
         # If two dates
         if date1_match and date2_match:
@@ -112,7 +109,7 @@ class Todo:
 
     def add_task(self, task: Task) -> None:
         self.tasks.append(task)
-        self._save()
+        self.__save()
 
     def create_task(
         self,
@@ -136,16 +133,16 @@ class Todo:
             completed
         )
         self.tasks.append(task)
-        self._save()
+        self.__save()
         return task
     
     def complete_task_by_index(self, index: int) -> None:
         self.tasks[index].complete_task()
-        self._save()
+        self.__save()
     
     def complete_task(self, task: Task) -> None:
         task.complete_task()
-        self._save()
+        self.__save()
         
     def search_by_desc(self, query: str, case_sensitive: bool = False) -> list[Task] | None:
         result: list[Task] = [task for task in self.tasks if query in task.desc] if case_sensitive \
@@ -171,24 +168,27 @@ class Task:
         self.projects: list[str] = projects if projects is not None else []
         self.contexts: list[str] = contexts if contexts is not None else []
         self.tags: dict[str, str] = tags if tags is not None else {}
-        self.completed: bool = completed
+        self.__completed: bool = completed
         
         if not creation_date:
             self.creation_date = get_current_date()
 
     def complete_task(self) -> None:
-        self.completed = True
+        self.__completed = True
         self.completion_date = get_current_date()
+
+    def get_completed(self) -> bool:
+        return self.__completed
 
     @override
     def __str__(self) -> str:
         out: str = ""
 
-        out += "x " if self.completed else ""
+        out += "x " if self.__completed else ""
 
         out += f"({self.priority.name}) " if self.priority else ""
 
-        out += get_current_date() + " " if self.completed else ""
+        out += get_current_date() + " " if self.__completed else ""
 
         out += self.creation_date + " " if self.creation_date else ""
 

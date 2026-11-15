@@ -1,0 +1,286 @@
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Y) 2026-11-14 2000-02-01 new description 2 +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+2026-09-17 task 1 +project1 @context1
+(B) 2026-09-18 task 2 @context1
+(C) 2026-09-19 task 3 +project2
+x 2026-11-14 2026-09-20 task 4 +project1 +project2
+x (A) 2026-11-14 2026-10-21 task 5 +project1 +project2 @context1
+x (B) 2026-11-14 2026-10-22 task 6 +project1 +project2 @context1 @context2
+x 2026-11-14 2025-07-23 task 7 +project1 +project2 @context1 @context2 custom1:val1 custom2:val2
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Z) 2026-11-14 2000-01-01 new description +newproject @newcontext newtag:newval
+x (Y) 2026-11-14 2000-02-01 new description 2 +newproject @newcontext newtag:newval
