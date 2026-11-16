@@ -1,7 +1,8 @@
 2026-09-17 Do something cool +project @context
 2026-09-17 new task
 2026-09-17 new task
-x 2026-09-21 2026-09-17 new task
-x 2026-09-21 2026-09-17 new task
-x 2026-09-21 2026-09-17 new task
-x 2026-09-21 2026-09-21 new task
+x 2026-11-16 2026-09-17 new task
+x 2026-11-16 2026-09-17 new task
+x 2026-11-16 2026-09-17 new task
+x 2026-11-16 2026-09-21 new task
+x 2026-11-16 2026-11-16 new task

@@ -32,9 +32,17 @@ class Priority(Enum):
     Z = 26
 
 class Todo:
+    """A class representing a single todo.txt file's todo items."""
+
     tasks: list[Task] = []
     
     def __init__(self, file: str) -> None:
+        """
+        Initialize a Todo object from a file. Will not create file if it does not exist.
+
+        :param file: Relative path to the todo.txt formatted file
+        :type file: str
+        """
         self.file: str = file
 
         with open(file, "r") as f:
@@ -44,11 +52,22 @@ class Todo:
                     self.add_task(parse)
     
     def __save(self) -> None:
+        """
+        Save the file.
+        """
         with open(self.file, "w") as f:
             for task in self.tasks:
                 _ = f.write(str(task) + "\n")
 
     def __parse_line(self, line: str) -> Task | None:
+        """
+        Parse a single line of todo.txt formatted string into a Task object.
+
+        :param line: todo.txt formatted string
+        :type line: str
+        :return: Task created, if parsing is successful
+        :rtype: Task | None
+        """
         task: Task = Task("")
 
         parts: list[str] = line.split()
@@ -108,6 +127,11 @@ class Todo:
         return task
 
     def add_task(self, task: Task) -> None:
+        """
+        Adds a task from a predefined Task object. To create a task and add it simultaneously, use create_task.
+
+        :param task: Task to add.
+        """
         self.tasks.append(task)
         self.__save()
 
@@ -122,6 +146,28 @@ class Todo:
         tags: dict[str, str] | None = None,
         completed: bool = False
     ) -> Task:
+        """
+        Create a new task without a predefined task object and return it. For adding a predefined Task object, use add_task.
+
+        :param desc: Description of the task
+        :type desc: str
+        :param creation_date: Date of creation in format YYYY-MM-DD, defaults to current system day
+        :type creation_date: str | None, optional
+        :param completion_date: Date of task completion, defaults to None. A provided value implicates completed true
+        :type completion_date: str | None, optional
+        :param priority: Priority of task, defaults to None
+        :type priority: Priority | None, optional
+        :param projects: Projects the task is a subtask of, defaults to None
+        :type projects: list[str] | None, optional
+        :param contexts: Contexts the task exists in, defaults to None
+        :type contexts: list[str] | None, optional
+        :param tags: Custom data tags for the task, defaults to None
+        :type tags: dict[str, str] | None, optional
+        :param completed: Whether or not the task is completed, defaults to False
+        :type completed: bool, optional
+        :return: The created Task object
+        :rtype: Task
+        """
         task = Task(
             desc,
             creation_date,
@@ -137,6 +183,12 @@ class Todo:
         return task
     
     def complete_task_by_index(self, index: int) -> None:
+        """
+        Set the completion status of a 
+
+        :param index: _description_
+        :type index: int
+        """
         self.tasks[index].complete_task()
         self.__save()
     
@@ -150,6 +202,8 @@ class Todo:
         return sorted(result, key=lambda t: t.desc)
 
 class Task:
+    """A class representing a single task."""
+
     def __init__(
         self,
         desc: str,
@@ -161,6 +215,26 @@ class Task:
         tags: dict[str, str] | None = None,
         completed: bool = False
     ) -> None:
+        """
+        Initialize a Task object.
+
+        :param desc: Description of the task
+        :type desc: str
+        :param creation_date: Date of creation in format YYYY-MM-DD, defaults to current system day
+        :type creation_date: str | None, optional
+        :param completion_date: Date of task completion, defaults to None. A provided value implicates completed true
+        :type completion_date: str | None, optional
+        :param priority: Priority of task, defaults to None
+        :type priority: Priority | None, optional
+        :param projects: Projects the task is a subtask of, defaults to None
+        :type projects: list[str] | None, optional
+        :param contexts: Contexts the task exists in, defaults to None
+        :type contexts: list[str] | None, optional
+        :param tags: Custom data tags for the task, defaults to None
+        :type tags: dict[str, str] | None, optional
+        :param completed: Whether or not the task is completed, defaults to False
+        :type completed: bool, optional
+        """
         self.desc: str = desc
         self.creation_date: str | None = creation_date
         self.completion_date: str | None = completion_date
@@ -174,14 +248,50 @@ class Task:
             self.creation_date = get_current_date()
 
     def complete_task(self) -> None:
-        self.__completed = True
-        self.completion_date = get_current_date()
+        """
+        Set the task's completion status to true. Completion date will not be updated if called when the task is already complete.
+        """
+
+        if not self.__completed:
+            self.__completed = True
+            self.completion_date = get_current_date()
+    
+    def uncomplete_task(self) -> None:
+        """
+        Set the task's completion status to false.
+        """
+        self.__completed = False
+        self.completion_date = None
+    
+    def set_completed(self, status: bool) -> None:
+        """
+        Set the completion status of the task. Completion date will not be updated if set to True when the task is already complete.
+
+        :param status: Completion status to set the task to
+        :type status: bool
+        """
+        if status:
+            self.complete_task()
+        else:
+            self.uncomplete_task()
 
     def get_completed(self) -> bool:
+        """
+        Returns the completion status of the task.
+
+        :return: Completion status of the task
+        :rtype: bool
+        """
         return self.__completed
 
     @override
     def __str__(self) -> str:
+        """
+        Returns a properly-formatted todo.txt string.
+
+        :return: todo.txt string
+        :rtype: str
+        """
         out: str = ""
 
         out += "x " if self.__completed else ""
@@ -204,6 +314,12 @@ class Task:
         return out.strip()
 
 def get_current_date() -> str:
+    """
+    Returns the current date in todo.txt format (YYYY-MM-DD).
+
+    :return: Formatted current date
+    :rtype: str
+    """
     return datetime.today().strftime('%Y-%m-%d')
 
 if __name__ == "__main__":
