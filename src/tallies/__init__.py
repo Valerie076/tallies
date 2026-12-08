@@ -1,7 +1,8 @@
 import re
-from enum import Enum
 from datetime import datetime
+from enum import Enum
 from typing import override
+
 
 class Priority(Enum):
     A = 1
@@ -31,11 +32,11 @@ class Priority(Enum):
     Y = 25
     Z = 26
 
+
 class Todo:
     """A class representing a single todo.txt file's todo items."""
 
-    tasks: list[Task] = []
-    
+
     def __init__(self, file: str) -> None:
         """
         Initialize a Todo object from a file. Will not create file if it does not exist.
@@ -44,13 +45,14 @@ class Todo:
         :type file: str
         """
         self.file: str = file
+        self.tasks: list[Task] = []
 
         with open(file, "r") as f:
             for line in f.readlines():
                 parse: Task | None = self.__parse_line(line)
                 if parse:
                     self.add_task(parse)
-    
+
     def __save(self) -> None:
         """
         Save the file.
@@ -71,19 +73,19 @@ class Todo:
         task: Task = Task("")
 
         parts: list[str] = line.split()
-        
+
         # Is the task completed
         if parts[0] == "x":
             task.complete_task()
             _ = parts.pop(0)
-        
+
         # Is the task prioritized
         if "(" in parts[0]:
             if parts[0][1].isupper() and parts[0][1].isalpha():
                 task.priority = Priority[parts[0][1]]
             _ = parts.pop(0)
 
-        # If it has 1 date, assume creation date, if it has 2 dates, it is both 
+        # If it has 1 date, assume creation date, if it has 2 dates, it is both
         date1_match: re.Match[str] | None = re.match(r"\d{4}-\d{2}-\d{2}", parts[0])
         date2_match: re.Match[str] | None = re.match(r"\d{4}-\d{2}-\d{2}", parts[1])
 
@@ -93,12 +95,12 @@ class Todo:
             task.creation_date = parts[1]
             _ = parts.pop(0)
             _ = parts.pop(0)
-        
+
         # If one date
         elif date1_match and date2_match is None:
             task.creation_date = parts[0]
             _ = parts.pop(0)
-        
+
         # What projects are specified
         projects: list[str] = re.findall(r"\+(\S+)", line)
         if projects:
@@ -112,7 +114,7 @@ class Todo:
             for ctx in contexts:
                 task.contexts.append(ctx)
                 _ = parts.remove("@" + ctx)
-        
+
         # What special tags are specified
         tags: dict[str, str] = {}
         tags_list: list[str] = re.findall(r"(\S+):(\S+)", line)
@@ -144,7 +146,7 @@ class Todo:
         projects: list[str] | None = None,
         contexts: list[str] | None = None,
         tags: dict[str, str] | None = None,
-        completed: bool = False
+        completed: bool = False,
     ) -> Task:
         """
         Create a new task without a predefined task object and return it. For adding a predefined Task object, use add_task.
@@ -176,30 +178,35 @@ class Todo:
             projects,
             contexts,
             tags,
-            completed
+            completed,
         )
-        self.tasks.append(task)
-        self.__save()
+        self.add_task(task)
         return task
-    
+
     def complete_task_by_index(self, index: int) -> None:
         """
-        Set the completion status of a 
+        Set the completion status of a
 
         :param index: _description_
         :type index: int
         """
         self.tasks[index].complete_task()
         self.__save()
-    
+
     def complete_task(self, task: Task) -> None:
         task.complete_task()
         self.__save()
-        
-    def search_by_desc(self, query: str, case_sensitive: bool = False) -> list[Task] | None:
-        result: list[Task] = [task for task in self.tasks if query in task.desc] if case_sensitive \
-                        else [task for task in self.tasks if query.upper() in task.desc.upper()]
+
+    def search_by_desc(
+        self, query: str, case_sensitive: bool = False
+    ) -> list[Task] | None:
+        result: list[Task] = (
+            [task for task in self.tasks if query in task.desc]
+            if case_sensitive
+            else [task for task in self.tasks if query.upper() in task.desc.upper()]
+        )
         return sorted(result, key=lambda t: t.desc)
+
 
 class Task:
     """A class representing a single task."""
@@ -213,7 +220,7 @@ class Task:
         projects: list[str] | None = None,
         contexts: list[str] | None = None,
         tags: dict[str, str] | None = None,
-        completed: bool = False
+        completed: bool = False,
     ) -> None:
         """
         Initialize a Task object.
@@ -243,7 +250,7 @@ class Task:
         self.contexts: list[str] = contexts if contexts is not None else []
         self.tags: dict[str, str] = tags if tags is not None else {}
         self.__completed: bool = completed
-        
+
         if not creation_date:
             self.creation_date = get_current_date()
 
@@ -255,14 +262,14 @@ class Task:
         if not self.__completed:
             self.__completed = True
             self.completion_date = get_current_date()
-    
+
     def uncomplete_task(self) -> None:
         """
         Set the task's completion status to false.
         """
         self.__completed = False
         self.completion_date = None
-    
+
     def set_completed(self, status: bool) -> None:
         """
         Set the completion status of the task. Completion date will not be updated if set to True when the task is already complete.
@@ -298,20 +305,29 @@ class Task:
 
         out += f"({self.priority.name}) " if self.priority else ""
 
-        out += get_current_date() + " " if self.__completed else ""
+        out += self.completion_date + " " if self.__completed and self.completion_date != None else ""
 
         out += self.creation_date + " " if self.creation_date else ""
 
         out += self.desc.strip() + " "
 
-        out += " ".join(["+" + proj for proj in self.projects]) + " " if len(self.projects) > 0 else ""
-        
-        out += " ".join(["@" + ctx for ctx in self.contexts]) + " " if len(self.contexts) > 0 else ""
+        out += (
+            " ".join(["+" + proj for proj in self.projects]) + " "
+            if len(self.projects) > 0
+            else ""
+        )
+
+        out += (
+            " ".join(["@" + ctx for ctx in self.contexts]) + " "
+            if len(self.contexts) > 0
+            else ""
+        )
 
         for key, value in self.tags.items():
             out += f"{key}:{value} "
 
         return out.strip()
+
 
 def get_current_date() -> str:
     """
@@ -320,14 +336,15 @@ def get_current_date() -> str:
     :return: Formatted current date
     :rtype: str
     """
-    return datetime.today().strftime('%Y-%m-%d')
+    return datetime.today().strftime("%Y-%m-%d")
+
 
 if __name__ == "__main__":
     todo: Todo = Todo("todo.txt")
 
     t = todo.create_task("new task")
     todo.complete_task(t)
-    
+
     # todo.create_task("Do something cool", projects=["project"], contexts=["context"])
     # todo.create_task("Do something cool but i did it", priority=Priority.A, completed=False, projects=["project"], contexts=["context"])
     # todo.create_task("Special args task", completed=False, tags={"due": "2026-09-17", "awesome": "yes"})
