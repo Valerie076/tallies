@@ -3,6 +3,7 @@ from datetime import datetime
 from enum import Enum
 from typing import override
 
+from tallies.filters import Filter
 
 class Priority(Enum):
     NONE = 0
@@ -207,6 +208,18 @@ class Todo:
             else [task for task in self.tasks if query.upper() in task.desc.upper()]
         )
         return sorted(result, key=lambda t: t.desc)
+    
+    def filter(self, filter: Filter, value: str) -> list[Task]:
+        match filter:
+            case Filter.PRIORITY:
+                return []
+                # return [task for task in self.tasks if task.priority]
+            case Filter.PROJECTS:
+                return [task for task in self.tasks if task.priority]
+            case Filter.CONTEXTS:
+                return [task for task in self.tasks if value in task.contexts]
+            case _:
+                return []
 
 
 class Task:
