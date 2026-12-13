@@ -1,39 +1,9 @@
 import re
-from datetime import datetime
-from enum import Enum
+from datetime import date, datetime
 from typing import override
 
-from tallies.filters import Filter
-
-class Priority(Enum):
-    NONE = 0
-    A = 1
-    B = 2
-    C = 3
-    D = 4
-    E = 5
-    F = 6
-    G = 7
-    H = 8
-    I = 9
-    J = 10
-    K = 11
-    L = 12
-    M = 13
-    N = 14
-    O = 15
-    P = 16
-    Q = 17
-    R = 18
-    S = 19
-    T = 20
-    U = 21
-    V = 22
-    W = 23
-    X = 24
-    Y = 25
-    Z = 26
-
+from tallies.filters import *
+from tallies.priority import *
 
 class Todo:
     """A class representing a single todo.txt file's todo items."""
@@ -86,6 +56,8 @@ class Todo:
             if parts[0][1].isupper() and parts[0][1].isalpha():
                 task.priority = Priority[parts[0][1]]
             _ = parts.pop(0)
+        else:
+            task.priority = Priority.NONE
 
         # If it has 1 date, assume creation date, if it has 2 dates, it is both
         date1_match: re.Match[str] | None = re.match(r"\d{4}-\d{2}-\d{2}", parts[0])
@@ -209,18 +181,26 @@ class Todo:
         )
         return sorted(result, key=lambda t: t.desc)
     
-    def filter(self, filter: Filter, value: str) -> list[Task]:
-        match filter:
-            case Filter.PRIORITY:
-                return []
-                # return [task for task in self.tasks if task.priority]
-            case Filter.PROJECTS:
-                return [task for task in self.tasks if task.priority]
-            case Filter.CONTEXTS:
-                return [task for task in self.tasks if value in task.contexts]
-            case _:
-                return []
-
+    @staticmethod
+    def filter_tasks(tasks: list[Task], *args: Filter) -> list[Task]:
+        out: list[Task] = tasks
+        for filter in args:
+            if isinstance(filter, FilterPriority):
+                out = out
+                # return [task for task in out if task.priority]
+            elif isinstance(filter, FilterProjects):
+                out = [task for task in out if filter.value in task.projects]
+            elif isinstance(filter, FilterContexts):
+                out = [task for task in out if filter.value in task.contexts]
+        return out
+    
+    def filter(self, *args: Filter) -> list[Task]:
+        return self.filter_tasks(self.tasks, *args)
+    
+    @staticmethod
+    def convert_date_str_to_date(date_str: str) -> date:
+        year, month, day = list(map(int, date_str.split("-")))
+        return date(year, month, day)
 
 class Task:
     """A class representing a single task."""
@@ -230,7 +210,7 @@ class Task:
         desc: str,
         creation_date: str | None = None,
         completion_date: str | None = None,
-        priority: Priority | None = None,
+        priority: Priority = Priority.NONE,
         projects: list[str] | None = None,
         contexts: list[str] | None = None,
         tags: dict[str, str] | None = None,
@@ -259,7 +239,7 @@ class Task:
         self.desc: str = desc
         self.creation_date: str | None = creation_date
         self.completion_date: str | None = completion_date
-        self.priority: Priority | None = priority
+        self.priority: Priority = priority
         self.projects: list[str] = projects if projects is not None else []
         self.contexts: list[str] = contexts if contexts is not None else []
         self.tags: dict[str, str] = tags if tags is not None else {}
@@ -317,7 +297,7 @@ class Task:
 
         out += "x " if self.__completed else ""
 
-        out += f"({self.priority.name}) " if self.priority else ""
+        out += f"({self.priority.name}) " if self.priority != Priority.NONE else ""
 
         out += self.completion_date + " " if self.__completed and self.completion_date != None else ""
 
