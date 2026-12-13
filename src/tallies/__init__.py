@@ -168,12 +168,28 @@ class Todo:
         self.__save()
 
     def complete_task(self, task: Task) -> None:
+        """
+        Complete a task by passing in a Task object.
+
+        :param task: The task to complete.
+        :type task: Task
+        """
         task.complete_task()
         self.__save()
 
     def search_by_desc(
         self, query: str, case_sensitive: bool = False
     ) -> list[Task] | None:
+        """
+        Search for a task by description.
+
+        :param query: The description to search for.
+        :type query: str
+        :param case_sensitive: Whether or not the query should be case-sensitive, defaults to False
+        :type case_sensitive: bool, optional
+        :return: A list of matching tasks, if any.
+        :rtype: list[Task] | None
+        """
         result: list[Task] = (
             [task for task in self.tasks if query in task.desc]
             if case_sensitive
@@ -183,6 +199,16 @@ class Todo:
     
     @staticmethod
     def filter_tasks(tasks: list[Task], *args: Filter) -> list[Task]:
+        """
+        Filter a list of tasks using filters in sequence.
+
+        :param tasks: The list of tasks to filter.
+        :type tasks: list[Task]
+        :param *args: Any Filters.
+        :type *args: Filter
+        :return: A list of matching tasks.
+        :rtype: list[Task]
+        """
         out: list[Task] = tasks
         for filter in args:
             if isinstance(filter, FilterPriority):
@@ -195,10 +221,26 @@ class Todo:
         return out
     
     def filter(self, *args: Filter) -> list[Task]:
+        """
+        Filter the tasks loaded in the current instance using filters in sequence.
+        
+        :param *args: Any Filters.
+        :type *args: Filter
+        :return: A list of matching tasks.
+        :rtype: list[Task]
+        """
         return self.filter_tasks(self.tasks, *args)
     
     @staticmethod
     def convert_date_str_to_date(date_str: str) -> date:
+        """
+        Convert date strings into datetime.date objects.
+
+        :param date_str: The date string.
+        :type date_str: str
+        :return: A datetime.date object.
+        :rtype: date
+        """
         year, month, day = list(map(int, date_str.split("-")))
         return date(year, month, day)
 
